@@ -1,0 +1,160 @@
+﻿<Window x:Class="ProductApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Учёт товаров — Магазин" Height="650" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F6FA">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!--заголовок-->
+        <TextBlock Grid.Row="0" Text="Учёт товаров магазина"
+                   Style="{StaticResource HeaderText}"/>
+
+        <!-- ============ Строка 1: форма добавления ============ -->
+        <Border Grid.Row="1" Background="White" CornerRadius="6" Padding="15" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Название -->
+                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                    <TextBlock Text="Название" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="NameBox" Style="{StaticResource InputBox}"/>
+                </StackPanel>
+
+                <!-- Категория -->
+                <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                    <TextBlock Text="Категория" Style="{StaticResource FieldLabel}"/>
+                    <ComboBox x:Name="CategoryBox" FontSize="14" Padding="6" Margin="0,2,0,10">
+                        <ComboBoxItem Content="Продукты"/>
+                        <ComboBoxItem Content="Бытовая техника"/>
+                        <ComboBoxItem Content="Одежда"/>
+                        <ComboBoxItem Content="Канцтовары"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Цена -->
+                <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                    <TextBlock Text="Цена" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="PriceBox" Style="{StaticResource InputBox}"/>
+                </StackPanel>
+
+                <!-- Количество -->
+                <StackPanel Grid.Column="3" Margin="0,0,10,0">
+                    <TextBlock Text="Количество" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="QuantityBox" Style="{StaticResource InputBox}"/>
+                </StackPanel>
+
+                <!-- Кнопка Добавить -->
+                <Button Grid.Column="4" Content="Добавить"
+                        Style="{StaticResource ActionButton}"
+                        VerticalAlignment="Bottom"
+                        Click="AddButton_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- поиск  -->
+        <Border Grid.Row="2" Background="White" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Поиск:" VerticalAlignment="Center"
+                           Style="{StaticResource FieldLabel}" Margin="0,0,8,0"/>
+                <TextBox x:Name="SearchBox" Width="300" Style="{StaticResource InputBox}"
+                         Margin="0" TextChanged="SearchBox_TextChanged"/>
+            </StackPanel>
+        </Border>
+
+        <!--список товаров (DataTemplate)-->
+        <Border Grid.Row="3" Background="White" CornerRadius="6" Padding="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="10,4,10,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="250"/>
+                        <ColumnDefinition Width="180"/>
+                        <ColumnDefinition Width="120"/>
+                        <ColumnDefinition Width="120"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Название"   FontWeight="Bold"/>
+                    <TextBlock Grid.Column="1" Text="Категория"  FontWeight="Bold"/>
+                    <TextBlock Grid.Column="2" Text="Цена"       FontWeight="Bold"/>
+                    <TextBlock Grid.Column="3" Text="Количество" FontWeight="Bold"/>
+                </Grid>
+
+                <!-- Список с DataTemplate -->
+                <ListView Grid.Row="1" x:Name="ProductsList" FontSize="14"
+                          BorderThickness="0" Background="Transparent">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#FAFAFA" CornerRadius="4"
+                                    Padding="10" Margin="2">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#E8F1FB"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="250"/>
+                                        <ColumnDefinition Width="180"/>
+                                        <ColumnDefinition Width="120"/>
+                                        <ColumnDefinition Width="120"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" Text="{Binding Name}"
+                                               FontWeight="Bold" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Category}"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding Price, StringFormat={}{0:N2} руб.}"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="3"
+                                               Text="{Binding Quantity, StringFormat=шт.: {0}}"
+                                               VerticalAlignment="Center"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="4" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="StatusText" Grid.Column="0"
+                       VerticalAlignment="Center" FontSize="13"
+                       Foreground="#444444"/>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Content="Удалить выбранный"
+                        Style="{StaticResource ActionButton}"
+                        Background="#E74C3C"
+                        Click="DeleteButton_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
